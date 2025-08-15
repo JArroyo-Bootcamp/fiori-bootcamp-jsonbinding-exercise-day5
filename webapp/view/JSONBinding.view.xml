@@ -1,0 +1,85 @@
+<mvc:View controllerName="sapips.training.jsonbinding.controller.JSONBinding"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+        <Panel width="auto" headerText="{i18n>DataBindingBasics}" class="sapUIResponsiveMargin" id="panel0">
+            <content>
+                <sap.ui.layout.form:SimpleForm xmlns:sap.ui.layout.form="sap.ui.layout.form" xmlns:sap.ui.core="sap.ui.core" editable="true" layout="ResponsiveGridLayout" id="form2">
+                    <sap.ui.layout.form:content>
+                        <Label text="{i18n>EID}" id="label0"/>
+                        <Input width="100%" id="input0" value="{/Eid}"/>
+                        <Label text="{i18n>Enabled}" id="label1"/>
+                        <CheckBox xmlns="sap.m" selected="{/Enabled}" id="box1"/>
+                        </sap.ui.layout.form:content>
+                </sap.ui.layout.form:SimpleForm>
+            </content>
+        </Panel>
+
+        <Panel width="auto" headerText="{i18n>AddressDetails}" class="sapUIResponsiveMargin" id="panel1">
+            <content>
+                <sap.ui.layout.form:SimpleForm xmlns:sap.ui.layout.form="sap.ui.layout.form" xmlns:sap.ui.core="sap.ui.core" editable="true" layout="ResponsiveGridLayout" id="form0">
+                    <sap.ui.layout.form:content>
+                        <Label text="{i18n>Address}" id="label2"/>
+                        <Text text="{/Address/Street} {/Address/Zip} {/Address/City} {/Address/Country}" id="text0" class="sapUiSmallMarginBottom"/>
+                        <Link text="{i18n>SendEmail}" href="{ path: '/EID', formatter: '.formatter.formatMail'}" id="link0"/>
+                        <Label text="{i18n>SalesAmount}" id="label3" class="sapUiSmallMarginBottom"/>
+                        <Input width="100%" id="input1" class="sapUiSmallMarginBottom" description="{/CurrencyCode}" value="{ parts: [ {path: '/SalesAmount'}, {path: '/CurrencyCode'} ], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+                    </sap.ui.layout.form:content>
+                </sap.ui.layout.form:SimpleForm>                      
+            </content>
+        </Panel> 
+        
+        <Panel xmlns="sap.m" width="auto" expandable="true" expanded="true" id="panel2" class="sapUiResponsiveMargin" headerText="{i18n>AggregationBinding}">
+        <List id="list0" items="{oProductDetailListModel>/Products}" mode="SingleSelectMaster" itemPress="onSelectProduct">
+        <ObjectListItem type="Active" title="{oProductDetailListModel>ProductName}" number="{ parts: [ {path: 'oProductDetailListModel>UnitPrice'}, {path: '/CurrencyCode'} ],type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }" numberUnit="{/CurrencyCode}" id="listItem1">
+            <attributes>
+                <ObjectAttribute id="attribute0" title="{i18n>StockOnHand}" text="{oProductDetailListModel>QuantityPerUnit}"/>
+            </attributes>
+            <attributes>
+                <ObjectAttribute id="attribute1" title="{i18n>CurrentStockValue}" text="{ parts: [ {path:'oProductDetailListModel>UnitPrice'}, {path:'oProductDetailListModel>UnitsInStock'}, {path:'/CurrencyCode'} ],formatter:'.formatter.formatStockValue'}"/>
+            </attributes>   
+        </ObjectListItem>
+        </List> 
+        </Panel>
+
+        <Panel width="auto" headerText="{i18n>ProductDetails}" class="sapUIResponsiveMargin" id="panel3">
+        <content> 
+            <sap.ui.layout.form:SimpleForm editable="true" layout="ResponsiveGridLayout" xmlns:sap.ui.layout.form="sap.ui.layout.form" xmlns:sap.ui.core="sap.ui.core" id="form1">
+                <sap.ui.layout.form:content>
+                    <Label text="{i18n>ProductID}" id="label4"/>       
+                    <Input width="100%" value="{oProductDetailListModel>ProductID}" id="input2"/>
+
+                    <Label text="{i18n>ProductName}" id="label5"/>       
+                    <Input width="100%" value="{oProductDetailListModel>ProductName}" id="input3"/>
+
+                    <Label text="{i18n>SupplierID}" id="label6"/>       
+                    <Input width="100%" value="{oProductDetailListModel>SupplierID}" id="input4"/>
+
+                    <Label text="{i18n>CategoryID}" id="label7"/>       
+                    <Input width="100%" value="{oProductDetailListModel>CategoryID}" id="input5"/>
+
+                    <Label text="{i18n>QuantityPerUnit}" id="label8"/>       
+                    <Input width="100%" value="{oProductDetailListModel>QuantityPerUnit}" id="input6"/>
+
+                    <Label text="{i18n>UnitPrice}" id="label9"/>       
+                    <Input width="100%" value="{oProductDetailListModel>UnitPrice}" id="input7"/>
+
+                    <Label text="{i18n>UnitsInStock}" id="label10"/>       
+                    <Input width="100%" value="{oProductDetailListModel>UnitsInStock}" id="input8"/>
+
+                    <Label text="{i18n>UnitsOnOrder}" id="label11"/>       
+                    <Input width="100%" value="{oProductDetailListModel>UnitsOnOrder}" id="input9"/>
+
+                    <Label text="{i18n>ReorderLevel}" id="label12"/>       
+                    <Input width="100%" value="{oProductDetailListModel>UnitsInStock}" id="input10"/>
+
+                    <Label text="{i18n>Discontinued}" id="label13"/>       
+                    <Input width="100%" value="{oProductDetailListModel>Discontinued}" id="input11"/>
+                </sap.ui.layout.form:content> 
+            </sap.ui.layout.form:SimpleForm>       
+        </content>       
+       </Panel>         
+    </content>
+    </Page>
+</mvc:View>
